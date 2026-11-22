@@ -1,4 +1,3 @@
-using TrelamiumIII.Common.Systems;
 using TrelamiumIII.Content.Ingress;
 
 namespace TrelamiumIII.Content.Items.FarmingOverhaul.Seedbeds;

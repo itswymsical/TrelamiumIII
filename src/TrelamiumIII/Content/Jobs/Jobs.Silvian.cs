@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
-using TrelamiumIII.Common.Systems;
-using TrelamiumIII.Content.Alchemy;
 using TrelamiumIII.Content.Alchemy.Reagents;
+using TrelamiumIII.Content.Items.FarmingOverhaul;
 using TrelamiumIII.Content.Items.FarmingOverhaul.Seedbeds;
 using TrelamiumIII.Content.NPCs.WorldNPCs.Silvian;
 using TrelamiumIII.Core.Dialogue;

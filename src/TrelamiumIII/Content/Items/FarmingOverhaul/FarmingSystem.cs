@@ -3,7 +3,7 @@ using Terraria.Enums;
 using TrelamiumIII.Content.Items.FarmingOverhaul.Seedbeds;
 using TrelamiumIII.Core.Tiles;
 
-namespace TrelamiumIII.Common.Systems;
+namespace TrelamiumIII.Content.Items.FarmingOverhaul;
 
 public enum HerbType
 {

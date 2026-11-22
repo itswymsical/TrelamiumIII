@@ -9,7 +9,7 @@ namespace TrelamiumIII.Content.Items.FarmingOverhaul.Seedbeds;
 
 /// <summary>
 ///     A vanilla herb seed fired as dart ammo, drawn with a two-layer pixel trail. One instance per <see cref="Seeds" /> row;
-///     <see cref="Common.Globals.Items.SeedAmmoGlobalItem" /> reads the ammo stats from the same row.
+///     <see cref="TrelamiumIII.Content.Items.FarmingOverhaul.SeedAmmoGlobalItem" /> reads the ammo stats from the same row.
 /// </summary>
 public sealed class SeedProjectile : ModProjectile, IDrawPrimitive, ICustomAutoload
 {
@@ -43,6 +43,13 @@ public sealed class SeedProjectile : ModProjectile, IDrawPrimitive, ICustomAutol
             {
                 owner.AddBuff(BuffID.Swiftness, 4 * 60);
                 owner.AddBuff(BuffID.Hunter, 5 * 60);
+            }),
+                
+        new(ModContent.ItemType<MagnoliaSeedsItem>(), "Magnolia", 4, 14, () => SeedBedItem.Dirt,
+            new(255, 255, 212), 11, 20f, 8f, Assets.Textures.VFX.EnergyTrail.KEY, 0.05f,
+            static (owner, _) =>
+            {
+                owner.AddBuff(BuffID.Regeneration, 2 * 60);
             }),
 
         new(ItemID.FireblossomSeeds, "Fireblossom", 5, 9, () => SeedBedItem.Ash,

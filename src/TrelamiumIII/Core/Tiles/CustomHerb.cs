@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Terraria.GameContent.Drawing;
 using Terraria.GameContent.Metadata;
 using Terraria.ObjectData;
-using TrelamiumIII.Common.Systems;
+using TrelamiumIII.Content.Items.FarmingOverhaul;
 using TrelamiumIII.Content.Items.FarmingOverhaul.Seedbeds;
 
 namespace TrelamiumIII.Core.Tiles;

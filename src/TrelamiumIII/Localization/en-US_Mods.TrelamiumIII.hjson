@@ -1598,6 +1598,7 @@ Projectiles: {
 	SoilClodProjectile.DisplayName: Soil Clod
 	PeatBallProjectile.DisplayName: Peat Ball
 	BottledOilProjectile.DisplayName: Bottled Oil Projectile
+	MagnoliaSeedProjectile.DisplayName: Magnolia Seed Projectile
 }
 
 NPCs: {
@@ -1853,6 +1854,7 @@ SeedAmmo: {
 	Shiverthorn: Critical strikes inflict [buff/6fc5f6:Frostburn] for a short duration
 	Deathweed: Critical strikes inflict [buff/87b041:Poisoned] for a short duration
 	Waterleaf: Critical strikes inflict [buff/3d9eff:Wet] for a short duration
+	Magnolia: Critical strikes grant temporary [buff:Regeneration]
 }
 
 # Lines on soil blocks while the Botanist Glove is equipped (Content/Items/FarmingOverhaul/BotanistGlove).

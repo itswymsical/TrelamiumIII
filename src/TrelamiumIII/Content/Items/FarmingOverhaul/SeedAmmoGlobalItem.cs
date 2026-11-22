@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using TrelamiumIII.Content.Items.FarmingOverhaul.Seedbeds;
 
-namespace TrelamiumIII.Common.Globals.Items;
+namespace TrelamiumIII.Content.Items.FarmingOverhaul;
 
 /// <summary>Makes vanilla herb seeds dart-class ammunition, with stats and projectile from <see cref="SeedProjectile" />'s table.</summary>
 public sealed class SeedAmmoGlobalItem : GlobalItem

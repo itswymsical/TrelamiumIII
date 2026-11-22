@@ -1,4 +1,5 @@
 ﻿using Terraria.Localization;
+using TrelamiumIII.Content.Alchemy.Reagents;
 using TrelamiumIII.Content.Ingress;
 
 namespace TrelamiumIII.Utilities;
@@ -44,5 +45,53 @@ public class CustomRecipeGroups : ModSystem
             items);
 
         RecipeGroup.RegisterGroup(name, group);
+    }
+
+    /// <summary>
+    /// Used to craft bottled water out of rain. Checks for <see cref="Main.LocalPlayer"/>'s ZoneRain property and <see cref="Main.raining"/>, so it can be used as a rain check.
+    /// </summary>
+    public static Condition RainingForBottles { get; private set; } = null!;
+
+    public override void Load()
+    {
+        base.Load();
+        RainingForBottles = new Condition(Mod.GetLocalization("Conditions.RainingForBottles", () => "In the Rain"), () => Main.LocalPlayer.ZoneRain && Main.raining);
+    }
+
+    public override void AddRecipes()
+    {
+        Recipe iceBlade = Recipe.Create(ItemID.IceBlade);
+        iceBlade.AddIngredient(ItemID.IceBlock, 30)
+            .AddIngredient(ItemID.FallenStar, 4)
+            .AddCondition(Condition.InSnow)
+            .AddTile(TileID.IceMachine)
+            .Register();
+
+        Recipe fertilizer = Recipe.Create(ItemID.Fertilizer);
+        fertilizer.AddIngredient(ItemID.PoopBlock, 3)
+            .AddRecipeGroup(CustomRecipeGroups.Fish)
+            .AddRecipeGroup(CustomRecipeGroups.Dirts, 3)
+            .AddTile(TileID.WorkBenches)
+            .Register();
+
+        Recipe placeableHealingPot = Recipe.Create(ItemID.PlaceableHealingPotion);
+        placeableHealingPot.AddIngredient(ItemID.LesserHealingPotion)
+            .AddTile(TileID.WorkBenches)
+            .Register();
+
+        Recipe torch = Recipe.Create(ItemID.Torch, 3);
+        torch.AddIngredient(ItemID.Wood, 1)
+            .AddIngredient(ModContent.ItemType<CharcoalItem>(), 1)
+            .Register();
+
+        Recipe bottledWater = Recipe.Create(ItemID.BottledWater);
+        bottledWater.AddIngredient(ItemID.Bottle)
+            .AddCondition(RainingForBottles)
+            .Register();
+
+        Recipe mud = Recipe.Create(ItemID.MudBlock);
+        mud.AddIngredient(ItemID.DirtBlock)
+            .AddCondition(RainingForBottles)
+            .Register();
     }
 }

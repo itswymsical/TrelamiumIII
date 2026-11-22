@@ -1,5 +1,3 @@
-using TrelamiumIII.Content.Alchemy;
-
 namespace TrelamiumIII.Content.Items.FarmingOverhaul.SatchelContent;
 
 /// <summary>

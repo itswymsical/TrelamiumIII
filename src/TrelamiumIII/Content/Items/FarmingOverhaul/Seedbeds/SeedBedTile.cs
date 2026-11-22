@@ -1,4 +1,3 @@
-using TrelamiumIII.Common.Systems;
 using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.ObjectData;

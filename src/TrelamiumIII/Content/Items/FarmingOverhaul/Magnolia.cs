@@ -6,7 +6,7 @@ using TrelamiumIII.Core.Graphics.Fields;
 using TrelamiumIII.Core.Graphics.Fields.Layers;
 using TrelamiumIII.Core.Tiles;
 
-namespace TrelamiumIII.Content.Alchemy;
+namespace TrelamiumIII.Content.Items.FarmingOverhaul;
 
 public class MagnoliaItem : ModItem, IAlmanacDefined
 {
@@ -108,6 +108,8 @@ public class MagnoliaItem : ModItem, IAlmanacDefined
 
 public class MagnoliaSeedsItem : ModItem, IAlmanacDefined
 {
+    public const string TOOLTIP_KEY = $"{TrelamiumIII.NAME_PREFIX}Seed Ammo Tooltips";
+
     AlmanacEntry IAlmanacDefined.AlmanacEntry => new()
     {
         AlmanacPotency = 3,
@@ -196,6 +198,7 @@ public class MagnoliaSeedsItem : ModItem, IAlmanacDefined
 
         return base.PreDrawTooltipLine(line, ref yOffset);
     }
+
 }
 
 public class MagnoliaPowderItem : ModItem, IAlmanacDefined
@@ -356,6 +359,9 @@ public class MagnoliaPowderProjectile : ModProjectile
                 }
                 else if (tile != null && tile.HasTile && TileLoader.GetTile(tile.TileType) is CustomHerb herb)
                 {
+                    if (herb.Type == ModContent.TileType<MagnoliaTile>())
+                        return;
+
                     herb.TryAdvance(i, j);
                 }
             }

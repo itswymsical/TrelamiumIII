@@ -18,7 +18,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Core\Rarities\Definitions\" />
     <Folder Include="Localization\DialogueLibrary\Silvian\" />
     <Folder Include="Localization\PotionBrews\" />
   </ItemGroup>
@@ -30,5 +29,23 @@
       <Compile Remove="Content\Items\Taiga\SpruceTree.cs;Content\Items\Taiga\SpruceSapling.cs" />
     </ItemGroup>
   </Target>
+  <ItemGroup>
+    <Compile Remove="Core\Rarities\Definitions\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Core\Rarities\Definitions\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Core\Rarities\Definitions\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <LocalizationCompile Remove="Core\Rarities\Definitions\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <AdditionalFiles Remove="Core\Rarities\Definitions\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ShaderCompile Remove="Core\Rarities\Definitions\**" />
+  </ItemGroup>
 
 </Project>
