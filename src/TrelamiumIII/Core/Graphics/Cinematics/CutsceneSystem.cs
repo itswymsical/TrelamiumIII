@@ -65,7 +65,7 @@ public class CutsceneSystem : ModSystem
     /// <param name="gameTime"></param>
     private void UpdateCutscene(On_Main.orig_DoDraw orig, Main self, GameTime gameTime)
     {
-        orig(self, gameTime);
+        orig(self, gameTime); //note: On_Main.orig_DoDraw has a tendency to call midway during worldgen, leading this to invoke "System.InvalidOperationException".
 
         if (CurrentCutscene != null)
         {

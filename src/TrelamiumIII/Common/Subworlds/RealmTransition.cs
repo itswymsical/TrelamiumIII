@@ -235,7 +235,7 @@ public sealed class RealmTransition : ModSystem
     /// <summary>Last in the frame, so the overlay covers the interface and the cutscene letterbox too.</summary>
     private static void DrawOverlay(On_Main.orig_DoDraw orig, Main self, GameTime gameTime)
     {
-        orig(self, gameTime);
+        orig(self, gameTime); //note: On_Main.orig_DoDraw has a tendency to call midway during worldgen, leading this to invoke "System.InvalidOperationException"
 
         bool stale = stage switch
         {

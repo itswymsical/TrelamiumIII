@@ -6,18 +6,19 @@ DialogueLibrary: {
 			Line1.Text: Hey,[] [speakerName:player]!
 
 			Line2: {
-				Text: Welcome to Terraria,[] the best Realm out there!
+				Text: The Forest's strikingly beautiful,[] isn't it?
 				Choice1.Text: How do you know my name?
-				Choice2.Text: What?
+				Choice2.Text: Where's Everyone?
 			}
 		}
 
 		HomeForager_Name: {
-			Line1.Text: Wild guess.[] In any case,[] I'd be lying if I didn't say Terraria has been dim as of late...
+			Line1.Text: You just look like a [speakerName:player], I suppose.
+			Line2.Text: In any case...[] the Forest's has had some trouble as of recent.
 
-			Line2: {
-				Text: Anyone with an arm and a leg would've ran by now.
-				Choice1.Text: How So?
+			Line3: {
+				Text: If you knew better, [] you might've ran too.
+				Choice1.Text: Why?
 				Choice2.Text: ...
 			}
 		}
@@ -76,11 +77,9 @@ DialogueLibrary: {
 		}
 
 		HomeForager_Question: {
-			Line1.Text: Most Terrarians have hit the stacks and fled abroad![] That's due to the Assailants around the Evil.
-
-			Line2: {
-				Text: But y'see,[] A forest this empty is never a good thing.[] I was wondering if you'd be interested in a job?[] Perhaps foraging a few homes?
-				Choice1.Text: Assailants?
+			Line1: {
+				Text: Well, most hit the stacks and fled elsewhere...[] You can thank [the Evil] for that.
+				Choice1.Text: Evil?
 				Choice2.Text: ...
 			}
 		}
@@ -106,17 +105,46 @@ DialogueLibrary: {
 
 		HomeForager_Assailants_Quiet: {
 			Line1.Text: You're awfully unentertained...[] Well--
-			Line2.Text: The Evil is a dark and dangerous land,[] one that corrupts everything it touches,[] turning it into a twisted version of itself.
-			Line3.Text: Assailants are the fools that post up there and threaten to slay people.[] Someone really oughta teach them a lesson!
-			Line4.Text: And it doesn't stop there.[] The Assailants have been pillaging people and destroying their homes!
-			Line5.Text: That's why we need to build houses for the fellas like us out there.[] They need a safe place to live, away from those Tragedies.
+			Line2.Text: The Evil is referred to as the Corruption, or Crimson.[] Both are two sides of the same coin.[] One corrupts everything it touches,[] the other twists things into a bloody version of itself.
+			Line3.Text: And don't get me started on those Assailants![] Those fools hold camps out there and terrorize the masses![] Someone really oughta teach them a lesson!
+
+			Line4: {
+				Text: Hey.[] You look strong!
+				Choice1.Text: No.
+				Choice2.Text: I could help.
+			}
 		}
 
 		HomeForager_Assailants: {
-			Line1.Text: The Evil is a dark and dangerous land,[] one that corrupts everything it touches,[] turning it into a twisted version of itself.
-			Line2.Text: Assailants are the fools that post up there and threaten to slay people.[] Someone really oughta teach them a lesson!
-			Line3.Text: And it doesn't stop there.[] The Assailants have been pillaging people and destroying their homes!
-			Line4.Text: That's why we need to build houses for the fellas like us out there.[] They need a safe place to live, away from those Tragedies.
+			Line1.Text: The Evil is referred to as the Corruption, or Crimson.[] Both are two sides of the same coin.[] One corrupts everything it touches,[] the other twists things into a bloody version of itself.
+			Line2.Text: And don't get me started on those Assailants![] Those fools hold camps out there and terrorize the masses![] Someone really oughta teach them a lesson!
+
+			Line3: {
+				Text: Hey.[] You look strong!
+				Choice1.Text: No.
+				Choice2.Text: I could help.
+			}
+		}
+
+		HomeForager_NoHelp: {
+			Line1.Text: Come on![] Don't be like that[], you need a place to stay too,[] right?
+
+			Line2: {
+				Text: Help me out and I'll give you gear, how's about that?
+				Choice1.Text: Now that's a Plan.
+			}
+		}
+
+		HomeForager_Help2: {
+			Line1.Text: You're really the stickler type, aren't you?
+			Line2.Text: A deal's a deal, now check my task list.
+		}
+
+		HomeForager_Help: {
+			Line1.Text: You interested in a job?
+			Line2.Text: A forest this empty is never a good thing.
+			Line3.Text: We need to build houses for the fellas like us out there.[] They need a safe place to live! away from those Tragedies.
+			Line4.Text: Don't worry about experience,[] you can build that overtime.
 		}
 	}
 }

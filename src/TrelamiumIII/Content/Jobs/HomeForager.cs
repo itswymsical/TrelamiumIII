@@ -47,7 +47,7 @@ public sealed class HomeForager : Job
     /// <summary>Kept so <see cref="OnEvent"/> can ask which rooms have already counted.</summary>
     private readonly ValidHousingTask housingTask;
 
-    public HomeForager() : this(Plans("HomeForagerHousing"), Plans("HomeForagerHousing")) { }
+    public HomeForager() : this(Plans("HomeForagerSet"), Plans("HomeForagerSet")) { }
 
 
     private HomeForager(Blueprint housing1, Blueprint housing2) : base(
@@ -56,8 +56,6 @@ public sealed class HomeForager : Job
         [
             [
                 new PickupItemTask("HomeForager.Tasks.Set0.obj0", ItemID.Wood, 100),
-                new PickupItemTask("HomeForager.Tasks.Set0.obj1", ItemID.StoneBlock, 30),
-                new CraftItemTask("HomeForager.Tasks.Set0.obj2", ItemID.Furnace),
                 new CraftItemTask("HomeForager.Tasks.Set0.obj3", ItemID.WoodenHammer)
             ],
             [new StakeBlueprintTask("HomeForager.Tasks.Set1.obj0", housing1)],
@@ -147,10 +145,12 @@ public sealed class HomeForager : Job
         int plans = ModContent.ItemType<GuidesPlans>();
 
         if (!Context.Player.HasItem(plans))
+        {
             Context.Grant(plans);
-
-        if (!Context.Player.HasItem(ItemID.BuilderPotion))
             Context.Grant(ItemID.BuilderPotion);
+            Context.Grant(ItemID.Wood, 100);
+
+        }
     }
 
     /// <summary>

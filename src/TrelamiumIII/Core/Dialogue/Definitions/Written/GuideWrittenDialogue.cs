@@ -28,33 +28,53 @@ sealed class GuideWrittenDialogue : ModSystem
             .Register();
 
         Dialogue.Define("Guide.HomeForager_Name")
-            .Line(Speaker, emote: 0, speed: 1.1f, [new Pause(20), new Pause(16)])
             .Line(Speaker, emote: 0, speed: 1.1f)
+            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(20))
+            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(18))
                 .Choice("Guide.HomeForager_Question")
                 .Choice("Guide.HomeForager_Question")
             .Register();
 
         Dialogue.Define("Guide.HomeForager_Question")
-            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(16))
-            .Line(Speaker, emote: 0, speed: 1.1f, [new Pause(20), new Pause(16), new Pause(18)])
+            .Line(Speaker, emote: 0, speed: 1.1f, [new Pause(16), new Colorize(new Color(138, 67, 255))])
                 .Choice("Guide.HomeForager_Assailants")
                 .Choice("Guide.HomeForager_Assailants_Quiet")
             .Register();
 
+        Dialogue.Define("Guide.HomeForager_Assailants")
+            .Line(Speaker, emote: 0, speed: 1.1f, [new Pause(16), new Pause(20), new Pause(16)])
+            .Line(Speaker, emote: 0, speed: 1.1f, [new Pause(20), new Pause(16)])
+            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(18))
+                .Choice("Guide.HomeForager_NoHelp")
+                .Choice("Guide.HomeForager_Help")
+            .Register();
+
         Dialogue.Define("Guide.HomeForager_Assailants_Quiet")
             .Line(Speaker, emote: 0, speed: 1.1f, new Pause(20))
+            .Line(Speaker, emote: 0, speed: 1.1f, [new Pause(16), new Pause(20), new Pause(16)])
             .Line(Speaker, emote: 0, speed: 1.1f, [new Pause(20), new Pause(16)])
-            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(16))
+            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(18))
+                .Choice("Guide.HomeForager_NoHelp")
+                .Choice("Guide.HomeForager_Help")
+            .Register();
+
+        Dialogue.Define("Guide.HomeForager_NoHelp")
+            .Line(Speaker, emote: 0, speed: 1.1f, [new Pause(10), new Pause(16), new Pause(8)])
+            .Line(Speaker, emote: 0, speed: 1.1f)
+                .Choice("Guide.HomeForager_Help2")
+            .Register();
+
+        Dialogue.Define("Guide.HomeForager_Help")
+            .Line(Speaker, emote: 0, speed: 1.1f)
+            .Line(Speaker, emote: 0, speed: 1.1f)
             .Line(Speaker, emote: 0, speed: 1.1f, new Pause(20))
-            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(20))
+            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(12))
             .OnComplete(JobTrackerHint.Begin)
             .Register();
 
-        Dialogue.Define("Guide.HomeForager_Assailants")
-            .Line(Speaker, emote: 0, speed: 1.1f, [new Pause(20), new Pause(16)])
-            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(16))
-            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(20))
-            .Line(Speaker, emote: 0, speed: 1.1f, new Pause(20))
+        Dialogue.Define("Guide.HomeForager_Help2")
+            .Line(Speaker, emote: 0, speed: 1.1f)
+            .Line(Speaker, emote: 0, speed: 1.1f)
             .OnComplete(JobTrackerHint.Begin)
             .Register();
 
