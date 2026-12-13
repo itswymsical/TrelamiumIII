@@ -33,6 +33,7 @@ public sealed class BurnedResidue : Residue
     public override ResidueRenderMode RenderMode => ResidueRenderMode.Canvas;
 
     public override Asset<Effect>? Shader => Assets.Shaders.TileBurnMask.Asset;
+    public override float BodyCellSize => 2f;
 
     public override int FadeOutTicks => 20;
 

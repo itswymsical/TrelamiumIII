@@ -14,7 +14,7 @@ namespace TrelamiumIII.Core.Residues;
 ///     <para>
 ///         A look with <see cref="FilmLook.TintStrength" /> above zero is re-dyed per tile by
 ///         <see cref="ResidueInstance.Tint" />, so one residue can carry every colour of
-///         slime. Untinted tiles carry the look's <see cref="FilmLook.BodyColor" /> onto the
+///         slime. Untinted tiles carry the look's <see cref="FilmLook.Body" /> onto the
 ///         canvas and so draw exactly as authored.
 ///     </para>
 ///     <para>
@@ -60,7 +60,7 @@ public abstract class FilmResidue : Residue
         if (Look.TintStrength <= 0f)
             return new TileCanvasSample(coverage);
 
-        Vector3 tint = color ?? (instance.HasTint ? instance.Tint.ToVector3() : Look.BodyColor);
+        Vector3 tint = color ?? (instance.HasTint ? instance.Tint.ToVector3() : Look.Body);
 
         return new TileCanvasSample(coverage, tint * coverage);
     }
@@ -79,7 +79,7 @@ public abstract class FilmResidue : Residue
         ApplyShaderParameters(effect);
 
         effect.Parameters["NoiseScale"]?.SetValue(0.45f * BodyDetail(height));
-        effect.Parameters["NoiseStrength"]?.SetValue(MathF.Max(Look.NoiseStrength, 0.5f));
+        effect.Parameters["NoiseStrength"]?.SetValue(MathF.Max(Look.NoiseStrength, 0.25f));
 
         // Thin enough to still see what's wearing it.
         effect.Parameters["BodyAlpha"]?.SetValue(Look.BodyAlpha * 0.8f);

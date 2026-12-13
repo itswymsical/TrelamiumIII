@@ -6,10 +6,6 @@ using TrelamiumIII.Core.Graphics.Fields;
 
 namespace TrelamiumIII.Core.Residues.Types;
 
-// Palette, affliction rate, reaction odds, contact debuff and light all come from ElementProfile via
-// the base, so each residue below only states what makes it distinct: which layer it breathes, how it
-// moves underfoot, how long it lasts.
-
 public sealed class ThermalResidue : ChemicalResidue
 {
     public override ChemicalDamageType ChemicalType => ChemicalDamageType.Thermal;
@@ -52,10 +48,8 @@ public sealed class CryonicResidue : ChemicalResidue
 
     public override void ApplyShaderParameters(Effect effect) => FrostFilm.Apply(effect, EdgeColor, Threshold);
 
-    /// <summary>Creeps outward at the same slow pace every way, and stays where it's got to.</summary>
     public override Bodies.BodyFlow BodyFlow => new(Rise: 0.015f, Fall: 0.015f, Creep: 0.015f, Decay: 0.0012f, Reach: 0.5f);
 
-    /// <summary>Flakes that come away and drift down.</summary>
     public override Bodies.BodyShed? BodyShed => new(Rate: 0.06f, Radius: 4f, Life: 44f, Launch: new Vector2(0f, 0.05f), Scatter: 0.25f, Pull: new Vector2(0f, 0.015f), Drag: 0.985f, Wind: 0.01f, Cling: 0.3f);
 
     public override IResidue? BodyPickup(in ResidueInstance instance, out float amount)
@@ -65,7 +59,6 @@ public sealed class CryonicResidue : ChemicalResidue
         return this;
     }
 
-    /// <summary>The ground's cells and veins are broader than a body is tall.</summary>
     public override void ApplyBodyParameters(Effect effect, float gravDir, float height)
     {
         ApplyShaderParameters(effect);
@@ -86,8 +79,6 @@ public sealed class CryonicResidue : ChemicalResidue
     {
         FrostFilm.Slide(player, ref player.velocity, player.oldVelocity, instance.Strength);
 
-        // slippy is what vanilla sets from an icy tile, and the collision code reads it on the next
-        // pass
         player.slippy = true;
         player.slippy2 = true;
     }
@@ -104,13 +95,63 @@ public sealed class CryonicResidue : ChemicalResidue
 public sealed class CausticResidue : ChemicalResidue
 {
     public override ChemicalDamageType ChemicalType => ChemicalDamageType.Caustic;
+    public override Asset<Effect>? Shader => Assets.Shaders.TileAcidMask.Asset;
 
-    /// <inheritdoc cref="NecroticResidue.RenderMode" />
-    public override ResidueRenderMode RenderMode => ResidueRenderMode.None;
+    public override void Load()
+    {
+        base.Load();
+        AcidFilm.Load();
+    }
+
+    public override void Unload()
+    {
+        base.Unload();
+        AcidFilm.Unload();
+    }
+
+    public override TileCanvasSample EncodeCanvas(in ResidueInstance instance) => AcidFilm.Encode(in instance);
+
+    public override void ApplyShaderParameters(Effect effect) => AcidFilm.Apply(effect);
+
+    public override IResidue? BodyPickup(in ResidueInstance instance, out float amount)
+    {
+        amount = instance.Strength * 0.08f;
+
+        return ResidueSystem.Get<AcidResidue>();
+    }
+}
+
+public sealed class CorrosiveResidue : ChemicalResidue
+{
+    public override ChemicalDamageType ChemicalType => ChemicalDamageType.Caustic;
+    public override Asset<Effect>? Shader => Assets.Shaders.TileAcidMask.Asset;
+
+    public override int FadeInTicks => 6;
+
+    public override int FadeOutTicks => 30;
+
+    public override void Load() 
+    { 
+        base.Load();
+        AcidFilm.Load(); 
+    }
+
+    public override void Unload()
+    {
+        base.Unload();
+        AcidFilm.Unload();
+    }
 
     protected override GasField? LingerLayer => FieldSystem.GetLayer<PhytoncideSporeField>();
 
-    /// <summary>Wears the acid canvas on a body, as it has no canvas of its own.</summary>
+    public override Bodies.BodyFlow BodyFlow => new(Rise: 0.015f, Fall: 0.015f, Creep: 0.015f, Decay: 0.0012f, Reach: 0.5f);
+
+    public override Bodies.BodyShed? BodyShed => new(Rate: 0.06f, Radius: 4f, Life: 44f, Launch: new Vector2(0f, 0.05f), Scatter: 0.25f, Pull: new Vector2(0f, 0.015f), Drag: 0.985f, Wind: 0.01f, Cling: 0.3f);
+
+    public override TileCanvasSample EncodeCanvas(in ResidueInstance instance) => AcidFilm.Encode(in instance);
+
+    public override void ApplyShaderParameters(Effect effect) => AcidFilm.Apply(effect);
+
     public override IResidue? BodyPickup(in ResidueInstance instance, out float amount)
     {
         amount = instance.Strength * 0.08f;

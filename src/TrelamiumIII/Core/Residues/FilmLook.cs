@@ -22,22 +22,22 @@ public sealed record FilmLook
 
     public float Bands { get; init; } = 6f;
 
-    public Vector3 ShadowColor { get; init; }
+    public Vector3 Shadow { get; init; }
 
-    public Vector3 BodyColor { get; init; }
+    public Vector3 Body { get; init; }
 
-    public Vector3 CoreColor { get; init; }
+    public Vector3 Core { get; init; }
 
     public float BodyAlpha { get; init; } = 0.8f;
 
     /// <summary>Alpha of the thinnest band, as a fraction of <see cref="BodyAlpha" />.</summary>
     public float BodyAlphaFloor { get; init; } = 0.75f;
 
-    public Vector3 OutlineColor { get; init; }
+    public Vector3 Outline { get; init; }
 
     public float OutlineAlpha { get; init; } = 0.9f;
 
-    public Vector3 HighlightColor { get; init; }
+    public Vector3 Highlight { get; init; }
 
     /// <summary>Opacity of the coat's top surface. Zero turns it off.</summary>
     public float HighlightAlpha { get; init; }
@@ -55,7 +55,7 @@ public sealed record FilmLook
     ///     How far each tile's own colour re-dyes the palette, 0..1. Zero draws every tile as authored.
     /// </summary>
     /// <remarks>
-    ///     The dye is the ratio of the tile's colour to <see cref="BodyColor" />, applied to every
+    ///     The dye is the ratio of the tile's colour to <see cref="Body" />, applied to every
     ///     colour here, so a tile carrying the body colour (which is what an untinted tile carries)
     ///     draws exactly as authored and the palette's shading survives any tint. A neutral grey body
     ///     makes the tint the whole colour; a coloured one makes the tint a shift away from it.
@@ -74,15 +74,15 @@ public sealed record FilmLook
         effect.Parameters["DepthRange"]?.SetValue(DepthRange);
         effect.Parameters["Bands"]?.SetValue(Bands);
 
-        effect.Parameters["ShadowColor"]?.SetValue(ShadowColor);
-        effect.Parameters["BodyColor"]?.SetValue(BodyColor);
-        effect.Parameters["CoreColor"]?.SetValue(CoreColor);
+        effect.Parameters["ShadowColor"]?.SetValue(Shadow);
+        effect.Parameters["BodyColor"]?.SetValue(Body);
+        effect.Parameters["CoreColor"]?.SetValue(Core);
         effect.Parameters["BodyAlpha"]?.SetValue(BodyAlpha);
         effect.Parameters["BodyAlphaFloor"]?.SetValue(BodyAlphaFloor);
 
-        effect.Parameters["OutlineColor"]?.SetValue(OutlineColor);
+        effect.Parameters["OutlineColor"]?.SetValue(Outline);
         effect.Parameters["OutlineAlpha"]?.SetValue(OutlineAlpha);
-        effect.Parameters["HighlightColor"]?.SetValue(HighlightColor);
+        effect.Parameters["HighlightColor"]?.SetValue(Highlight);
         effect.Parameters["HighlightAlpha"]?.SetValue(HighlightAlpha);
 
         effect.Parameters["EmissiveEdge"]?.SetValue(EmissiveEdge);

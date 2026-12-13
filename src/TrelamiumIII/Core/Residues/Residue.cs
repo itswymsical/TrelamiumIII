@@ -52,7 +52,7 @@ public abstract class Residue : IResidue
 
     public virtual string Name => GetType().Name;
 
-    public virtual float Duration => 8f * 60f;
+    public virtual float Duration => 5f * 60f;
 
     public virtual int MaxTiles => 1024;
 
@@ -116,6 +116,7 @@ public abstract class Residue : IResidue
     public virtual Bodies.BodyFlow BodyFlow => new();
 
     public virtual Bodies.BodyShed? BodyShed => null;
+    public virtual float BodyCellSize => 1.25f;
 
     /// <summary>Nothing by default: most of what rubs off is worth saying so.</summary>
     public virtual IResidue? BodyPickup(in ResidueInstance instance, out float amount)

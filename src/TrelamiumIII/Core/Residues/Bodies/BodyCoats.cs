@@ -1,10 +1,9 @@
+using TrelamiumIII.Common.ChemicalClass;
+using TrelamiumIII.Content.Buffs;
+using TrelamiumIII.Core.Residues.Types;
 using System.Collections.Generic;
 using Terraria.Graphics;
 using Terraria.Graphics.Renderers;
-using TrelamiumIII.Common.ChemicalClass;
-using TrelamiumIII.Content.Buffs;
-using TrelamiumIII.Core.NPCs.Actors;
-using TrelamiumIII.Core.Residues.Types;
 
 namespace TrelamiumIII.Core.Residues.Bodies;
 
@@ -49,9 +48,6 @@ internal readonly record struct BodyBox(Vector2 Middle, int Width, int Height, i
         var npc = (NPC)body;
         Vector2 middle = npc.Center + npc.netOffset + new Vector2(0f, npc.gfxOffY);
         int direction = npc.spriteDirection != 0 ? npc.spriteDirection : npc.direction;
-
-        if (TerrarianModel.Of(npc) is not null)
-            return new BodyBox(middle, PLAYER_WIDTH, PLAYER_HEIGHT, PLAYER_SLOT, 1f, direction);
 
         // The frame is what's really drawn. The hitbox covers NPCs with a custom draw and no frame set.
         float width = MathF.Max(npc.width, npc.frame.Width * npc.scale);
@@ -220,7 +216,7 @@ internal sealed class BodyResidues : ModSystem
         ChemicalDamageType.Cryonic => ResidueSystem.Get<CryonicResidue>(),
         ChemicalDamageType.Caustic => ResidueSystem.Get<AcidResidue>(),
         ChemicalDamageType.Necrotic => ResidueSystem.Get<NecroticResidue>(),
-        ChemicalDamageType.Solute => ResidueSystem.Get<SlimedResidue>(),
+        ChemicalDamageType.Solute => null, // each solute handles their own
         _ => null,
     };
 

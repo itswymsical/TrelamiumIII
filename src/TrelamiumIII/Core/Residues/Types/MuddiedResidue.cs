@@ -18,13 +18,13 @@ public sealed class MuddiedResidue : FilmResidue
         NoiseStrength = 0.16f,
         NoiseDrift = new Vector2(0.004f, 0.012f),
         Bands = 4f,
-        ShadowColor = new Vector3(0.2f, 0.13f, 0.07f),
-        BodyColor = new Vector3(0.32f, 0.21f, 0.12f),
-        CoreColor = new Vector3(0.42f, 0.29f, 0.17f),
+        Shadow = new Vector3(0.2f, 0.13f, 0.07f),
+        Body = new Vector3(0.32f, 0.21f, 0.12f),
+        Core = new Vector3(0.42f, 0.29f, 0.17f),
         BodyAlpha = 0.88f,
-        OutlineColor = new Vector3(0.13f, 0.09f, 0.05f),
+        Outline = new Vector3(0.13f, 0.09f, 0.05f),
         OutlineAlpha = 0.92f,
-        HighlightColor = new Vector3(0.55f, 0.43f, 0.3f),
+        Highlight = new Vector3(0.55f, 0.43f, 0.3f),
         HighlightAlpha = 0.6f,
         SurfaceLip = 2f,
     };
@@ -32,9 +32,9 @@ public sealed class MuddiedResidue : FilmResidue
     public override float Duration => 10f * 60f;
 
     /// <summary>Hardly runs at all. It stays about where it hit.</summary>
-    public override Bodies.BodyFlow BodyFlow => new(Rise: 0f, Fall: 0.03f, Creep: 0.02f, Sag: 0.006f, Decay: 0.0015f, Reach: 0.25f);
+    public override Bodies.BodyFlow BodyFlow => new(Rise: 0f, Fall: 0.06f, Creep: 0.02f, Sag: 0.006f, Decay: 0.0015f, Reach: 0.25f);
 
-    public override Bodies.BodyShed? BodyShed => new(Rate: 0.03f, Radius: 5f, Life: 32f, Launch: new Vector2(0f, 0.05f), Pull: new Vector2(0f, 0.09f), Scatter: 0.05f, Drag: 0.98f, Cling: 0.1f);
+    public override Bodies.BodyShed? BodyShed => new(Rate: 0.03f, Radius: 8f, Life: 32f, Launch: new Vector2(0f, 0.05f), Pull: new Vector2(0f, 0.09f), Scatter: 0.05f, Drag: 0.98f, Cling: 0.1f);
 
     public override IResidue? BodyPickup(in ResidueInstance instance, out float amount)
     {

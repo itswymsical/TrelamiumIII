@@ -19,27 +19,12 @@ namespace TrelamiumIII.Core.Residues.Types;
 ///     </para>
 /// </remarks>
 public sealed class AcidResidue : Residue
-{
-    private const float QUENCH_PER_PROBE = 16f;
-
-    /// <summary>Ticks for a full-strength film to eat through a tile.</summary>
-    private const float EATING_TICKS = 5f * 60f;
-
-    /// <summary>Share of its life left when the film has dried to a scar: it stops eating and stops hurting.</summary>
-    private const float DRY_FRACTION = 0.3f;
-
-    /// <summary>Share of its life left when the scar starts to fade.</summary>
-    private const float SCAR_FADE_FRACTION = 0.2f;
-
+{    
     /// <summary>Strength kept by what drips through a broken tile onto the one below.</summary>
     private const float DRIP_FALLOFF = 0.82f;
 
     /// <summary>Below this strength a drip has nothing left to eat with, so a splash bores a shaft rather than a hole through the world.</summary>
     private const float WEAKEST_DRIP = 0.55f;
-
-    /// <summary>Film below this doesn't hurt what touches it.</summary>
-    private const float HARMFUL_FILM = 0.15f;
-
     /// <summary>The furthest it eats into a body, as a share of a tile eaten through.</summary>
     private const float BODY_MOST_EATEN = 0.3f;
 
@@ -50,7 +35,13 @@ public sealed class AcidResidue : Residue
     private const byte STAGE_EATING = 0;
 
     private const byte STAGE_STOOD_UP_TO_IT = 1;
+    private const float QUENCH_PER_PROBE = 16f;
 
+    /// <summary>Ticks for a full-strength film to eat through a tile.</summary>
+    private const float EATING_TICKS = 5f * 60f;
+
+    /// <summary>Film below this doesn't hurt what touches it.</summary>
+    private const float HARMFUL_FILM = 0.15f;
     public override float Duration => 14f * 60f;
 
     public override int MaxTiles => 1200;
@@ -59,34 +50,19 @@ public sealed class AcidResidue : Residue
 
     public override Asset<Effect>? Shader => Assets.Shaders.TileAcidMask.Asset;
 
+    public override void Load() => AcidFilm.Load();
+
+    public override void Unload() => AcidFilm.Unload();
+
     public override int FadeInTicks => 6;
 
     public override int FadeOutTicks => 30;
-
-    private Asset<Texture2D>? flowTexture;
-
-    private Asset<Texture2D>? cellTexture;
-
-    public override void Load()
-    {
-        if (Main.dedServ)
-            return;
-
-        flowTexture = Assets.Textures.Noise.Melt_03.Asset;
-        cellTexture = Assets.Textures.Noise.VoronoiNoise.Asset;
-    }
-
-    public override void Unload()
-    {
-        flowTexture = null;
-        cellTexture = null;
-    }
 
     public override ResidueElement ElementsOf(in ResidueInstance instance) => ResidueElement.Corrosive;
 
     public override void UpdateTile(ref ResidueInstance instance)
     {
-        float film = Film(in instance);
+        float film = AcidFilm.Film(in instance);
 
         if (film <= 0f)
             return;
@@ -101,7 +77,105 @@ public sealed class AcidResidue : Residue
 
         Fizz(in instance, film);
     }
+    /// <summary>Eaten and film as amounts scaled by the mark's coverage, so neither one draws past the edge of it.</summary>
+    public override TileCanvasSample EncodeCanvas(in ResidueInstance instance) => AcidFilm.Encode(in instance);
 
+    public override void ApplyShaderParameters(Effect effect) => AcidFilm.Apply(effect);
+
+    /// <summary>Runs down, and goes on running after it's spread.</summary>
+    public override Bodies.BodyFlow BodyFlow => new(Rise: 0.015f, Fall: 0.015f, Creep: 0.015f, Decay: 0.0012f, Reach: 0.75f);
+
+    /// <summary>Flakes that come away and drift down.</summary>
+    public override Bodies.BodyShed? BodyShed => new(Rate: 0.06f, Radius: 4f, Life: 44f, Launch: new Vector2(0f, 0.05f), Scatter: 0.25f, Pull: new Vector2(0f, 0.015f), Drag: 0.985f, Wind: 0.01f, Cling: 0.3f);
+
+    public override IResidue? BodyPickup(in ResidueInstance instance, out float amount)
+    {
+        amount = instance.Intensity * AcidFilm.Film(in instance) * BODY_PICKUP;
+
+        return amount > 0f ? this : null;
+    }
+
+    /// <summary>A wet film that slowly pits what it's on, stopping short of eating it through.</summary>
+    public override TileCanvasSample EncodeBody(float amount, int age, Color tint)
+    {
+        var instance = new ResidueInstance
+        {
+            Life = 1f,
+            MaxLife = 1f,
+            Intensity = MathHelper.Clamp(amount * 3f, 0f, 1f),
+            Level = MathF.Min(age / EATING_TICKS, BODY_MOST_EATEN),
+        };
+
+        return EncodeCanvas(in instance);
+    }
+
+    public override void ApplyBodyParameters(Effect effect, float gravDir, float height)
+    {
+        ApplyShaderParameters(effect);
+
+        float detail = BodyDetail(height);
+
+        effect.Parameters["FlowScale"]?.SetValue(0.35f * detail);
+        effect.Parameters["PitScale"]?.SetValue(0.28f * detail);
+        effect.Parameters["BubbleScale"]?.SetValue(0.4f * detail);
+        effect.Parameters["DripLength"]?.SetValue(5f);
+    }
+
+    public override void UpdateBody(Entity body, float fill)
+    {
+        if (Main.dedServ)
+            return;
+
+        Lighting.AddLight(body.Center, 0.1f * fill, 0.26f * fill, 0.03f * fill);
+
+        if (!Main.rand.NextBool(BODY_BUBBLE_ODDS))
+            return;
+
+        Dust bubble = Dust.NewDustPerfect(
+            body.Bottom - new Vector2(Main.rand.NextFloat(-body.width * 0.5f, body.width * 0.5f), Main.rand.NextFloat(body.height * fill)),
+            DustID.BubbleBurst_Green,
+            body.velocity * 0.4f + new Vector2(Main.rand.NextFloat(-0.2f, 0.2f), Main.rand.NextFloat(-0.9f, -0.2f)),
+            80,
+            default,
+            Main.rand.NextFloat(0.6f, 1f));
+
+        bubble.noGravity = true;
+    }
+
+    public override void OnPlayerContact(ref ResidueInstance instance, Player player)
+    {
+        float film = instance.Intensity * AcidFilm.Film(in instance);
+
+        if (film < HARMFUL_FILM || !FirstContact(player))
+            return;
+
+        player.AddBuff(ModContent.BuffType<AcidDebuff>(), (int)MathHelper.Lerp(60f, 180f, film));
+    }
+
+    public override void OnNPCContact(ref ResidueInstance instance, NPC npc)
+    {
+        float film = instance.Intensity * AcidFilm.Film(in instance);
+
+        if (film < HARMFUL_FILM || npc.friendly || npc.noTileCollide || !FirstContact(npc))
+            return;
+
+        ContactDebuff(npc, ModContent.BuffType<AcidDebuff>(), (int)MathHelper.Lerp(80f, 220f, film));
+    }
+
+    public override void OnLiquidContact(ref ResidueInstance instance, int liquidType, int amount)
+    {
+        if (liquidType == LiquidID.Water)
+        {
+            instance.Life = instance.MaxLife;
+
+            return;
+        }
+
+        instance.Life -= QUENCH_PER_PROBE * (amount / 255f);
+
+        if (!Main.dedServ && OnScreen(in instance))
+            Fume(instance.WorldCenter);
+    }
     /// <summary>The tile has been eaten through. If it breaks, the acid carries on into what's below it; if it stands up to it, it stays pitted until the acid dries.</summary>
     private static void BreakThrough(ref ResidueInstance instance)
     {
@@ -165,20 +239,43 @@ public sealed class AcidResidue : Residue
 
         fume.noGravity = true;
     }
+    /// <summary>Lays acid on one tile.</summary>
+    public static bool Corrode(int i, int j, float intensity = 1f, int owner = ResidueInstance.NoOwner)
+        => ResidueSystem.Apply<AcidResidue>(i, j, intensity, owner: owner, origin: ResidueOrigin.Shared);
 
-    /// <summary>Eaten and film as amounts scaled by the mark's coverage, so neither one draws past the edge of it.</summary>
-    public override TileCanvasSample EncodeCanvas(in ResidueInstance instance)
+    /// <summary>Splashes acid over everything solid within <paramref name="radius" /> pixels, thinning toward the edge.</summary>
+    public static void Splash(Vector2 center, float radius, float intensity = 1f, int owner = ResidueInstance.NoOwner)
+        => ResidueSystem.ApplyCircle<AcidResidue>(center, radius, intensity, owner: owner);
+}
+
+internal static class AcidFilm
+{
+    /// <summary>Share of its life left when the film has dried to a scar: it stops eating and stops hurting.</summary>
+    private const float DRY_FRACTION = 0.3f;
+
+    /// <summary>Share of its life left when the scar starts to fade.</summary>
+    private const float SCAR_FADE_FRACTION = 0.2f;
+
+    private static Asset<Texture2D>? flowTexture;
+
+    private static Asset<Texture2D>? cellTexture;
+
+    public static void Load()
     {
-        float coverage = instance.Intensity * MathHelper.Clamp(instance.Fade / SCAR_FADE_FRACTION, 0f, 1f);
+        if (Main.dedServ)
+            return;
 
-        return new TileCanvasSample(coverage, new Vector3(coverage * instance.Level, instance.Intensity * Film(in instance), 0f));
+        flowTexture = Assets.Textures.Noise.Melt_03.Asset;
+        cellTexture = Assets.Textures.Noise.VoronoiNoise.Asset;
     }
 
-    /// <summary>How wet the film still is, 1 until it starts to dry and 0 once it's only a scar.</summary>
-    private static float Film(in ResidueInstance instance)
-        => MathHelper.Clamp((instance.Fade - DRY_FRACTION) / (1f - DRY_FRACTION) * 3f, 0f, 1f);
+    public static void Unload()
+    {
+        flowTexture = null;
+        cellTexture = null;
+    }
 
-    public override void ApplyShaderParameters(Effect effect)
+    public static void Apply(Effect effect)
     {
         if (flowTexture is { Value: { } flow })
             effect.Parameters["uFlowTex"]?.SetValue(flow);
@@ -226,106 +323,14 @@ public sealed class AcidResidue : Residue
         effect.Parameters["DripLength"]?.SetValue(9f);
     }
 
-    /// <summary>Runs down, and goes on running after it's spread.</summary>
-    public override Bodies.BodyFlow BodyFlow => new(Rise: 0.015f, Fall: 0.015f, Creep: 0.015f, Decay: 0.0012f, Reach: 0.75f);
+    /// <summary>How wet the film still is, 1 until it starts to dry and 0 once it's only a scar.</summary>
+    public static float Film(in ResidueInstance instance)
+        => MathHelper.Clamp((instance.Fade - DRY_FRACTION) / (1f - DRY_FRACTION) * 3f, 0f, 1f);
 
-    /// <summary>Flakes that come away and drift down.</summary>
-    public override Bodies.BodyShed? BodyShed => new(Rate: 0.06f, Radius: 4f, Life: 44f, Launch: new Vector2(0f, 0.05f), Scatter: 0.25f, Pull: new Vector2(0f, 0.015f), Drag: 0.985f, Wind: 0.01f, Cling: 0.3f);
-
-    public override IResidue? BodyPickup(in ResidueInstance instance, out float amount)
+    public static TileCanvasSample Encode(in ResidueInstance instance)
     {
-        amount = instance.Intensity * Film(in instance) * BODY_PICKUP;
+        float coverage = instance.Intensity * MathHelper.Clamp(instance.Fade / SCAR_FADE_FRACTION, 0f, 1f);
 
-        return amount > 0f ? this : null;
+        return new(coverage, new Vector3(coverage * instance.Level, instance.Intensity * Film(in instance), 0f));
     }
-
-    /// <summary>A wet film that slowly pits what it's on, stopping short of eating it through.</summary>
-    public override TileCanvasSample EncodeBody(float amount, int age, Color tint)
-    {
-        var instance = new ResidueInstance
-        {
-            Life = 1f,
-            MaxLife = 1f,
-            Intensity = MathHelper.Clamp(amount * 3f, 0f, 1f),
-            Level = MathF.Min(age / EATING_TICKS, BODY_MOST_EATEN),
-        };
-
-        return EncodeCanvas(in instance);
-    }
-
-    public override void ApplyBodyParameters(Effect effect, float gravDir, float height)
-    {
-        ApplyShaderParameters(effect);
-
-        float detail = BodyDetail(height);
-
-        effect.Parameters["FlowScale"]?.SetValue(0.35f * detail);
-        effect.Parameters["PitScale"]?.SetValue(0.28f * detail);
-        effect.Parameters["BubbleScale"]?.SetValue(0.4f * detail);
-        effect.Parameters["DripLength"]?.SetValue(5f);
-    }
-
-    public override void UpdateBody(Entity body, float fill)
-    {
-        if (Main.dedServ)
-            return;
-
-        Lighting.AddLight(body.Center, 0.1f * fill, 0.26f * fill, 0.03f * fill);
-
-        if (!Main.rand.NextBool(BODY_BUBBLE_ODDS))
-            return;
-
-        Dust bubble = Dust.NewDustPerfect(
-            body.Bottom - new Vector2(Main.rand.NextFloat(-body.width * 0.5f, body.width * 0.5f), Main.rand.NextFloat(body.height * fill)),
-            DustID.BubbleBurst_Green,
-            body.velocity * 0.4f + new Vector2(Main.rand.NextFloat(-0.2f, 0.2f), Main.rand.NextFloat(-0.9f, -0.2f)),
-            80,
-            default,
-            Main.rand.NextFloat(0.6f, 1f));
-
-        bubble.noGravity = true;
-    }
-
-    public override void OnPlayerContact(ref ResidueInstance instance, Player player)
-    {
-        float film = instance.Intensity * Film(in instance);
-
-        if (film < HARMFUL_FILM || !FirstContact(player))
-            return;
-
-        player.AddBuff(ModContent.BuffType<AcidDebuff>(), (int)MathHelper.Lerp(60f, 180f, film));
-    }
-
-    public override void OnNPCContact(ref ResidueInstance instance, NPC npc)
-    {
-        float film = instance.Intensity * Film(in instance);
-
-        if (film < HARMFUL_FILM || npc.friendly || npc.noTileCollide || !FirstContact(npc))
-            return;
-
-        ContactDebuff(npc, ModContent.BuffType<AcidDebuff>(), (int)MathHelper.Lerp(80f, 220f, film));
-    }
-
-    public override void OnLiquidContact(ref ResidueInstance instance, int liquidType, int amount)
-    {
-        if (liquidType == LiquidID.Water)
-        {
-            instance.Life = instance.MaxLife;
-
-            return;
-        }
-
-        instance.Life -= QUENCH_PER_PROBE * (amount / 255f);
-
-        if (!Main.dedServ && OnScreen(in instance))
-            Fume(instance.WorldCenter);
-    }
-
-    /// <summary>Lays acid on one tile.</summary>
-    public static bool Corrode(int i, int j, float intensity = 1f, int owner = ResidueInstance.NoOwner)
-        => ResidueSystem.Apply<AcidResidue>(i, j, intensity, owner: owner, origin: ResidueOrigin.Shared);
-
-    /// <summary>Splashes acid over everything solid within <paramref name="radius" /> pixels, thinning toward the edge.</summary>
-    public static void Splash(Vector2 center, float radius, float intensity = 1f, int owner = ResidueInstance.NoOwner)
-        => ResidueSystem.ApplyCircle<AcidResidue>(center, radius, intensity, owner: owner);
 }

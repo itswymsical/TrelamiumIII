@@ -1,10 +1,9 @@
+using TrelamiumIII.Core.Graphics;
+using TrelamiumIII.Core.Graphics.Fields;
 using System.Collections.Generic;
 using Terraria.GameContent;
 using Terraria.Graphics;
 using Terraria.Graphics.Renderers;
-using TrelamiumIII.Core.Graphics;
-using TrelamiumIII.Core.Graphics.Fields;
-using TrelamiumIII.Core.NPCs.Actors;
 
 namespace TrelamiumIII.Core.Residues.Bodies;
 
@@ -407,26 +406,18 @@ internal sealed class BodyCanvas : ModSystem
 
     private static void CaptureNPC(NPC npc)
     {
-        TerrarianModel? model = TerrarianModel.Of(npc);
         int alpha = npc.alpha;
 
         // The pass adds this around every NPC it draws, and so does this. Alpha only hides the body from itself.
         npc.position += npc.netOffset;
         npc.alpha = 0;
 
-        BeginCapture(model is null ? SpriteSortMode.Deferred : SpriteSortMode.Immediate);
+        BeginCapture(SpriteSortMode.Immediate);
 
         try
         {
-            if (model is not null)
-            {
-                model.DrawInto(CAPTURE_SHADOW);
-            }
-            else
-            {
-                Main.instance.DrawNPCCheckAlt(npc);
-                Main.instance.DrawNPCDirect(Main.spriteBatch, npc, npc.behindTiles, Main.screenPosition);
-            }
+            Main.instance.DrawNPCCheckAlt(npc);
+            Main.instance.DrawNPCDirect(Main.spriteBatch, npc, npc.behindTiles, Main.screenPosition);
         }
         finally
         {
@@ -633,7 +624,7 @@ internal sealed class BodyCanvas : ModSystem
         effect.Parameters["ScreenToWorld"]?.SetValue(Matrix.Invert(bodyToAtlas));
         effect.Parameters["MaskOrigin"]?.SetValue(noise - slotOrigin);
         effect.Parameters["MaskTexel"]?.SetValue(new Vector2(1f / ATLAS_SIZE));
-        effect.Parameters["CellSize"]?.SetValue(2f);
+        effect.Parameters["CellSize"]?.SetValue(residue.BodyCellSize);
         effect.Parameters["SurfaceLip"]?.SetValue(0f);
         effect.Parameters["uCanvasLight"]?.SetValue(light);
         effect.Parameters["uMaskTex"]?.SetValue(mask);
@@ -645,7 +636,7 @@ internal sealed class BodyCanvas : ModSystem
         SpriteBatch spriteBatch = Main.spriteBatch;
 
         // The same matrix the body was just drawn under, which carries the zoom and any flip for reversed gravity.
-        spriteBatch.Begin(SpriteSortMode.Immediate, residue.BlendState, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+        spriteBatch.Begin(SpriteSortMode.Immediate, residue.BlendState, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
         try
         {

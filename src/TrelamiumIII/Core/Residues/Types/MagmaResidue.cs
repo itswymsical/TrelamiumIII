@@ -29,13 +29,13 @@ public sealed class MagmaResidue : FilmResidue
         NoiseStrength = 0.2f,
         NoiseDrift = new Vector2(0.004f, 0.01f),
         Bands = 5f,
-        ShadowColor = new Vector3(0.55f, 0.1f, 0.03f),
-        BodyColor = new Vector3(1f, 0.42f, 0.08f),
-        CoreColor = new Vector3(1f, 0.78f, 0.3f),
+        Shadow = new Vector3(0.55f, 0.1f, 0.03f),
+        Body = new Vector3(1f, 0.42f, 0.08f),
+        Core = new Vector3(1f, 0.78f, 0.3f),
         BodyAlpha = 0.92f,
-        OutlineColor = new Vector3(0.32f, 0.1f, 0.04f),
+        Outline = new Vector3(0.32f, 0.1f, 0.04f),
         OutlineAlpha = 0.95f,
-        HighlightColor = new Vector3(1f, 0.9f, 0.55f),
+        Highlight = new Vector3(1f, 0.9f, 0.55f),
         HighlightAlpha = 0.7f,
         EmissiveEdge = 0.6f,
         SurfaceLip = 2f,
@@ -98,7 +98,7 @@ public sealed class MagmaResidue : FilmResidue
     }
 
     public override TileCanvasSample EncodeCanvas(in ResidueInstance instance)
-        => Encode(in instance, instance.Strength, Vector3.Lerp(CrustColor, Look.BodyColor, MathHelper.Clamp(instance.Level, 0f, 1f)));
+        => Encode(in instance, instance.Strength, Vector3.Lerp(CrustColor, Look.Body, MathHelper.Clamp(instance.Level, 0f, 1f)));
 
     public override void OnPlayerContact(ref ResidueInstance instance, Player player)
     {

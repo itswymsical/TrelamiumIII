@@ -4,46 +4,70 @@ Almanac: {
 			Title: A Word Before You Begin.
 			Body:
 				'''
-				If you're reading this, then the assailants have done their work and I've done my dying. But you, my boy, have inherited the better half of me: this book.[p]I don't want you to worry! Everything I know about alchemy is in these pages, and everything I didn't... well, I've left room for you to fill in.
-				The world out there is much bigger and stranger than the one I had at your age, and twice as full of things that yearn to be discovered.
-				[p]The book sorts itself for you, so you needn't. Flip to Recipes to see everything you can brew; the little tabs down the side narrow it by discipline. Ingredients lists every reagent worth the name, tap one to learn its uses, though it will only speak of brews you've actually discovered. Secrets are earned, not handed over.
-				[p]Drop a thing into the slot on the side and the book shows only what uses it. Most pages stay blank until you've earned them. So go and earn them.
-				[p]Please, read this almanac when you're stuck, ignore me when you're not. And for the love of all that ferments, label your bottles.
-				[p]I'll be rooting for 'ya, kid. I can already tell you're going to be a fantastic alchemist. - Uncle J.
-				[p]Oh, and one more thing: if you find a woman named Argie, tell her I said hi. She was a good friend of mine, and I think she'd like to know that you found this book.
+				If you're reading this Silvian, then the assailants have done a job well done... I'm dead!
+				Well, I won't be so bleak as to leave you with that; I'll leave you with the prize of my life: this Almanac.
+				Don't go crying over me! I know that energy is better spent on your plants, you and Argie both better be strong, for yourselves.
+				[p]Everything I know about alchemy is in these pages, with a catch. I've hidden most entries in the case someone bad gets their hands on this. 'Books sealed with special magic I learned from a dryad, so the information will only reveal itself once the owner has discovered it.
+				The world out there is much bigger and stranger than the one I had at your age, and I reckon twice as full of things that yearn to be uncovered.
+				[p]Also, this book sorts itself for you, so you needn't. That's the useful part about magic. 
+				[p]If you flip to the "Recipes" section, thats where you'll find potions and brews. There's also the little side-tabs which narrow things down by discipline.
+				[p]As for "Ingredients", I've kept some unhidden, and eventually you'll uncover the rest. Each entry has an autobiography, so make sure to check what I've left once you find something!
+				[p]Drop anything that looks brewable into the query slot and the Almanac will do it's magic to find its relation to other substances.
+				[p]Please, read this almanac when you're stuck, ignore it when you're not. And for the love of God, label your bottles.
+				[p]I'll be rooting for 'ya, Silv. I can already tell you're going to be a fantastic alchemist. - Uncle J.
+				Oh, and one more thing: if you find Argie, tell her I said hi. I know she likes to coup herself up in weird spots with the mushrooms. Just make she doesn't go crazy, alright?
 				'''
 		}
 
 		Principles: {
 			Title: The Seven Principles.
-			Body: Every substance leans toward one of seven natures. Learn to read them and you'll know the quality of a brew before you ever pour it.
+			Body: Every proper solute leans toward one of the seven natures; these define characteristics. If you can learn to get a read on them, you'll know the quality of a brew before you ever vault it in a bottle.
 		}
 
 		Temperaments: {
 			Title: The Six Temperaments.
-			Body: The Six temperaments; paired into three old quarrels. Every solute carries at least one of these champs, and every brew is the argument they have inside the bottle! I've marked opposites to sit across the wheel. The lines drawn between them are the meetings worth knowing.
+			Body: The Six temperaments are like the predicates of alchemy; they're the action for chemical behaviors. Not every temperament gets along, either. There are three old quarrels they live by, and every solute carries at least one of these temperaments.
 		}
 
 		Chemistry: {
 			Title: Solvents & Solutes.
-			Body: These three words you'll see on every page, so learn them once and be done with it. Get the pair right and the solution follows on its own.
+			Body: These are three words you'll see on every page:
+			Solvent: The liquid medium, otherwise known as the "body of the brew".
+			SolventNote: Items like water, oil, or anything liquid willing to carry what you dissolve in it.
+			Solute: The natural minerals and ingredients, which are dissolved in the body. Each carries at least 1 temperament, some a principle.
+			SoluteNote: A solute without a principle is just known as a reagent: reagents help steer the process but they don't pick the destination.
+			Solution: What you get back. It can be drank, thrown, or augmented as a solvent for an even greater concoction.
+			SolutionNote: Augmenting a finished solution is how the long recipes are built.
+			ParagraphA:
+				'''
+				Solutes that share a single temperament create an infusion when mixed into a solvent. 
+				You'll know what type of chemical solution you have when ya see it.
+				'''
+			ParagraphB:
+				'''
+				Mind the quarrels: 
+				an inert solution refuses genuine catalysts. It accepts solvent augmentations and nothing else.
+				'''
+			ParagraphC: A slot will take more than one of a "thing", and the station counts what you stacked. That stack check is the read potency, and recipes will frequently tell you the least it will accept.
+			ParagraphD: Reagents carry a temperament, but have no principle. They change how a brew behaves without changing what it is for, which makes them the cheapest thing to experiment with.
 		}
 
 		OnPotency: {
 			Title: On Potency...
 			Body:
 				'''
-				Potency is a brew's measure, Neph. Every solute has a portion, and a station slot counts how many whole portions you've stacked into it. One portion, one star, up to five.
-				[p]A recipe asks for a minimum potency and refuses you undercut it. Stack past that minimum and the extra stars are spent rather than wasted: they carry into the bottle as strength, and often as duration. So, a five-star brew costs five times a one-star one.
-				[p]The clever alchemist is not the one who always reaches for five stars, it's the one who knows when it is one.
+				[c/fcfc03:Potency], its the most favored topic of Alchemy, everyone wants the most potent and valuable brews.
+				[p]The clever alchemist is not the one who always reaches for a five solution, it's the one who knows when its necessary.
+				[p]Speaking of, you need to create yourself an alchemy station to get started. Grab a cooking pot [i:345] first, I trust you can figure out the rest.
+				[p]Here's what you're skimming for: Every solute has a portion, and a station slot counts how many whole portions you've stacked into it. One portion = one star, and you can max out at five.
+				[p]Recipes occasionally ask for a minimum potency and will refuse cooperation if you undercut. Stack past that minimum and the extra stars are spent rather than wasted: they carry into the bottle as strength, and often as duration. So, a five-star brew costs five times a one-star one.
 				[p]As for those mundane solutions, don't snore at them! A blank page is where every story starts.
-				[p]Speaking of, you need to create yourself an alchemy station to get started. I've already left you a cooking pot, I trust you can figure out the rest.
 				'''
 		}
 
 		Lexicon: {
 			Title: A Little Latin.
-			Body: Half this trade is old words worn smooth by use. Here are the ones you'll meet on labels, in recipes, and carved into things that would rather you couldn't read them.
+			Body: I've left you with this glossary of latin words you may frequently find yourself encountering. It's a vanishing langauge, but also a core pillar of alchemical history, so don't forget it!
 		}
 	}
 }

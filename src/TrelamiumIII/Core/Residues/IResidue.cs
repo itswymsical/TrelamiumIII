@@ -147,4 +147,6 @@ public interface IResidue
     /// <summary>Runs every tick this residue is on a body, for its light and particles.</summary>
     /// <param name="fill">How far up the body it reaches, 0..1.</param>
     void UpdateBody(Entity body, float fill);
+
+    float BodyCellSize { get; }
 }
